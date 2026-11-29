@@ -4,6 +4,9 @@ on:
   push:
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: macos-15
@@ -42,3 +45,16 @@ jobs:
         with:
           name: SixSeven-ipa
           path: SixSeven.ipa
+
+      - name: Publish IPA to Releases (direct .ipa download)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view latest >/dev/null 2>&1; then
+            gh release upload latest SixSeven.ipa --clobber
+          else
+            gh release create latest SixSeven.ipa \
+              --title "بلكه — آخر نسخة" \
+              --notes "حمّل SixSeven.ipa مباشرة وثبّته بـ Sideloadly." \
+              --target "$GITHUB_SHA" --prerelease
+          fi
