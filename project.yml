@@ -1,0 +1,42 @@
+name: SixSeven
+options:
+  bundleIdPrefix: com.sixseven
+  deploymentTarget:
+    iOS: "16.0"
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+targets:
+  SixSeven:
+    type: application
+    platform: iOS
+    sources:
+      - path: SixSeven
+        excludes:
+          - Info.plist
+          - SixSeven.entitlements
+    info:
+      path: SixSeven/Info.plist
+      properties:
+        CFBundleDisplayName: "بلكه"
+        CFBundleDevelopmentRegion: ar
+        NFCReaderUsageDescription: "يحتاج التطبيق قراءة قطعة NFC لقفل التطبيقات وفتحها."
+        com.apple.developer.nfc.readersession.iso7816.select-identifiers:
+          - D2760000850101
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+    entitlements:
+      path: SixSeven/SixSeven.entitlements
+      properties:
+        com.apple.developer.family-controls: true
+        com.apple.developer.nfc.readersession.formats:
+          - NDEF
+          - TAG
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.sixseven.locker
+        TARGETED_DEVICE_FAMILY: "1"
+        CODE_SIGN_STYLE: Automatic
